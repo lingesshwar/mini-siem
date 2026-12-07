@@ -16,12 +16,8 @@ flowchart TD
     B --> C
     G --> C
     C --> D
-    C --> E
     D --> H
+    C --> E
     D --> E
     E --> F
-    F --> E
-
-Then close the file by typing:
-
-```text
+```
