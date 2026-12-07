@@ -2,7 +2,7 @@
 
 ```mermaid
 flowchart TD
-    A["Linux Authentication Logs<br/>/var/log/auth.log"]
+    A["Linux Authentication Logs"]
     B["Log Collector"]
     C["Log Parser"]
     D["Threat Detection Engine"]
@@ -22,6 +22,6 @@ flowchart TD
     E --> F
     F --> E
 
-Then type:
+Then close the file by typing:
 
 ```text
