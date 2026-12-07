@@ -1,5 +1,6 @@
 
 from threat_detector import detect_threats
+from database import initialize_database, save_alerts
 from datetime import datetime, timedelta
 
 now = datetime.now()
@@ -31,13 +32,29 @@ for i, username in enumerate(["root", "test", "administrator"]):
         "ip_address": "192.168.1.60"
     })
 
+# Generate alerts
 alerts = detect_threats(events)
+
+# Mark alerts as synthetic demonstration data
+demo_alerts = []
+
+for alert in alerts:
+    demo_alert = alert.copy()
+    demo_alert["description"] = (
+        "[DEMO / SYNTHETIC] " + alert["description"]
+    )
+    demo_alerts.append(demo_alert)
+
+# Initialize database and save alerts
+initialize_database()
+saved = save_alerts(demo_alerts)
 
 print("\n========== MINI SIEM SECURITY TEST ==========")
 print("Total test events:", len(events))
 print("Total alerts generated:", len(alerts))
+print("New alerts saved to database:", saved)
 
-for alert in alerts:
+for alert in demo_alerts:
     print("\n----------------------------")
     print("Threat:", alert["type"])
     print("Severity:", alert["severity"])
@@ -46,3 +63,5 @@ for alert in alerts:
     print("Description:", alert["description"])
 
 print("\n========== TEST COMPLETED ==========")
+
+
