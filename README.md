@@ -42,3 +42,16 @@ python3 -m venv .venv
 source .venv/bin/activate
 pip install streamlit pandas plotly streamlit-autorefresh
 
+## Dashboard Screenshots
+
+### Security Overview
+![Dashboard Overview](screenshots/Screenshot_2026-12-06_22_40_05.png)
+
+### Event Timeline
+![Event Timeline](screenshots/Screenshot_2026-12-06_22_40_11.png)
+
+### Alert Investigation
+![Alert Investigation](screenshots/Screenshot_2026-12-06_22_40_16.png)
+
+### Authentication Logs
+![Authentication Logs](screenshots/Screenshot_2026-12-06_22_40_22.png)
